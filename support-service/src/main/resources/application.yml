@@ -1,0 +1,34 @@
+server:
+  port: ${SUPPORT_PORT:8091}
+  address: ${SUPPORT_ADDRESS:127.0.0.1}
+  tomcat:
+    max-http-form-post-size: 1MB
+spring:
+  application:
+    name: dianping-support
+  profiles:
+    default: local
+  datasource:
+    url: ${SUPPORT_DB_URL:jdbc:h2:file:./.local/support;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE}
+    username: ${SUPPORT_DB_USERNAME:sa}
+    password: ${SUPPORT_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 12
+  flyway:
+    enabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+support:
+  business-url: ${BUSINESS_URL:http://127.0.0.1:8081}
+  business-token: ${BUSINESS_INTERNAL_TOKEN:}
+  embedding-url: ${EMBEDDING_URL:http://127.0.0.1:8092}
+  internal-token: ${RAG_INTERNAL_TOKEN:}
+  index-path: ${SUPPORT_INDEX_PATH:./.local/index}
+  deepseek-url: https://api.deepseek.com
+  deepseek-key: ${DEEPSEEK_API_KEY:}
+  deepseek-model: ${DEEPSEEK_MODEL:deepseek-flash}
+logging:
+  level:
+    root: INFO
+    org.apache.hc: WARN

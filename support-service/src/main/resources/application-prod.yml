@@ -1,0 +1,10 @@
+# ProductionConfiguration checks these values before ordinary application singletons start.
+spring:
+  datasource:
+    url: ${SUPPORT_DB_URL:}
+    username: ${SUPPORT_DB_USERNAME:}
+    password: ${SUPPORT_DB_PASSWORD:}
+support:
+  internal-token: ${RAG_INTERNAL_TOKEN:}
+  index-path: ${SUPPORT_INDEX_PATH:}
+  demo: false

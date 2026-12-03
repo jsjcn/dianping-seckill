@@ -1,0 +1,181 @@
+[ {
+  "repeat" : 1,
+  "path" : "transaction",
+  "activities" : 1,
+  "batch" : true,
+  "orders" : 512,
+  "seconds" : 0.2325494,
+  "ordersPerSecond" : 2201.6827392373407,
+  "sqlCounters" : {
+    "Com_commit" : 16,
+    "Com_insert" : 32,
+    "Com_rollback" : 0,
+    "Com_select" : 48,
+    "Com_update" : 32,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  },
+  "transactionP99Millis" : 34.7243
+}, {
+  "repeat" : 1,
+  "path" : "transaction",
+  "activities" : 1,
+  "batch" : false,
+  "orders" : 512,
+  "seconds" : 3.8000127,
+  "ordersPerSecond" : 134.736391802059,
+  "sqlCounters" : {
+    "Com_commit" : 512,
+    "Com_insert" : 1024,
+    "Com_rollback" : 0,
+    "Com_select" : 1536,
+    "Com_update" : 1024,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  },
+  "transactionP99Millis" : 12.2773
+}, {
+  "repeat" : 1,
+  "path" : "transaction",
+  "activities" : 32,
+  "batch" : true,
+  "orders" : 512,
+  "seconds" : 2.3693452,
+  "ordersPerSecond" : 216.09345907046384,
+  "sqlCounters" : {
+    "Com_commit" : 333,
+    "Com_insert" : 666,
+    "Com_rollback" : 0,
+    "Com_select" : 999,
+    "Com_update" : 666,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  },
+  "transactionP99Millis" : 10.4417
+}, {
+  "repeat" : 1,
+  "path" : "transaction",
+  "activities" : 32,
+  "batch" : false,
+  "orders" : 512,
+  "seconds" : 3.3976947,
+  "ordersPerSecond" : 150.69040782269224,
+  "sqlCounters" : {
+    "Com_commit" : 512,
+    "Com_insert" : 1024,
+    "Com_rollback" : 0,
+    "Com_select" : 1536,
+    "Com_update" : 1024,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  },
+  "transactionP99Millis" : 10.7379
+}, {
+  "repeat" : 1,
+  "path" : "worker",
+  "activities" : 1,
+  "batch" : true,
+  "orders" : 512,
+  "seconds" : 3.0522401,
+  "ordersPerSecond" : 167.74565015380014,
+  "sqlCounters" : {
+    "Com_commit" : 16,
+    "Com_insert" : 32,
+    "Com_rollback" : 0,
+    "Com_select" : 594,
+    "Com_update" : 544,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  }
+}, {
+  "repeat" : 1,
+  "path" : "worker",
+  "activities" : 1,
+  "batch" : false,
+  "orders" : 512,
+  "seconds" : 6.2686928,
+  "ordersPerSecond" : 81.67572033518694,
+  "sqlCounters" : {
+    "Com_commit" : 512,
+    "Com_insert" : 1024,
+    "Com_rollback" : 0,
+    "Com_select" : 2102,
+    "Com_update" : 1536,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  }
+}, {
+  "repeat" : 1,
+  "path" : "worker",
+  "activities" : 32,
+  "batch" : true,
+  "orders" : 512,
+  "seconds" : 5.1503084,
+  "ordersPerSecond" : 99.41152261872318,
+  "sqlCounters" : {
+    "Com_commit" : 333,
+    "Com_insert" : 666,
+    "Com_rollback" : 0,
+    "Com_select" : 1545,
+    "Com_update" : 1178,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  }
+}, {
+  "repeat" : 1,
+  "path" : "worker",
+  "activities" : 32,
+  "batch" : false,
+  "orders" : 512,
+  "seconds" : 6.0163376,
+  "ordersPerSecond" : 85.10160733001419,
+  "sqlCounters" : {
+    "Com_commit" : 512,
+    "Com_insert" : 1024,
+    "Com_rollback" : 0,
+    "Com_select" : 2104,
+    "Com_update" : 1536,
+    "Innodb_row_lock_time" : 0,
+    "Innodb_row_lock_waits" : 0
+  },
+  "durability" : {
+    "redoFlush" : 1,
+    "binlogSync" : 1,
+    "binlogEnabled" : 1
+  }
+} ]

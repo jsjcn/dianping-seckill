@@ -1,0 +1,106 @@
+.h5-shell {
+  --green: #e85b2a;
+  --dark: #c8431b;
+  --line: #eee7e3;
+  --muted: #837b76;
+  color: #342e2b;
+  background: #f7f5f3;
+  height: var(--h5-height, 100dvh);
+  display: flex;
+  flex-direction: column;
+  max-width: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.h5-header { display: flex; align-items: center; gap: 12px; background: #fff; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; flex-shrink: 0; }
+.h5-header > div { flex: 1; }
+.h5-header b { font-size: 17px; }
+.h5-header small { display: block; font-size: 11px; color: #8e827a; margin-top: 4px; }
+.h5-back { display: grid; place-items: center; width: 32px; min-height: 40px; color: #e85b2a; font-size: 34px; text-decoration: none; }
+.h5-tabs { display: flex; background: #fff; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+.h5-tabs button { flex: 1; padding: 12px; font-size: 14px; color: #8e827a; }
+.h5-tabs button.active { color: #d34c20; box-shadow: inset 0 -3px #ff6633; font-weight: 600; }
+.h5-shell .demo-banner { background: #fff2e7; color: #9c714d; padding: 6px 16px; font-size: 10px; flex-shrink: 0; }
+.app-shell.h5-shell > main { flex: 1; min-height: 0; overflow-y: auto; }
+.h5-chat-page, .h5-shell .chat-layout { height: 100%; min-height: 0; }
+.h5-chat-page[hidden] { display: none; }
+.h5-shell .chat-layout { display: flex; flex-direction: column; }
+.h5-shell .conversation-sidebar { display: block; padding: 7px 16px; border: 0; border-bottom: 1px solid var(--line); max-height: 28%; flex-shrink: 0; overflow: auto; }
+.h5-shell .sidebar-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.h5-shell .new-chat { width: auto; padding: 8px 12px; font-size: 12px; color: #d34c20; border-color: #f0dcd2; }
+.h5-shell .conversation-list { display: none; margin: 8px 0 0; min-height: 0; max-height: none; overflow: visible; }
+.h5-shell .conversation-list.expanded { display: flex; flex-direction: column; }
+.h5-shell .conversation-item { width: 100%; min-width: 0; padding: 10px; margin: 0; }
+.h5-shell .conversation-item.selected { color: #b84825; background: #fff0e8; }
+.h5-shell .conversation-item small { font-size: 10px; color: #8e827a; }
+.h5-shell .sidebar-help, .h5-shell .context-sidebar, .h5-shell .chat-heading { display: none; }
+.h5-shell .chat-main { height: auto; min-height: 0; flex: 1; padding: 0 16px; background: #faf9f7; overflow: hidden; }
+.h5-shell .h5-scope { padding: 10px 0; flex-shrink: 0; gap: 6px; border-top: 0; font-size: 11px; color: #846d60; }
+.h5-scope span { border-radius: 5px; background: #f0ebe6; padding: 5px 8px; overflow-wrap: anywhere; }
+.h5-shell .conversation-mode { padding: 9px 0 2px; min-height: 26px; font-size: 11px; flex-shrink: 0; }
+.h5-shell .messages { min-height: 0; padding: 8px 0 16px; }
+.h5-shell .message { gap: 8px; margin: 14px 0 20px; }
+.h5-shell .message-body { max-width: calc(100% - 37px); }
+.h5-shell .message-avatar { background: #ff6633; color: #fff; }
+.h5-shell .message.user .message-avatar { background: #f4e1d6; color: #9f522f; }
+.h5-shell .message-meta, .h5-shell .message-meta b { color: #8b8179; font-size: 10px; }
+.h5-shell .bubble { font-size: 14px; padding: 12px 13px; border-color: #eee7e0; }
+.h5-shell .message.user .bubble { background: #fff0e6; border-color: #f2d8c7; color: #69412b; }
+.h5-shell .composer { padding: 10px 0 max(10px, env(safe-area-inset-bottom)); flex-shrink: 0; }
+.h5-shell .composer textarea { font-size: 16px; min-height: 58px; max-height: 110px; padding: 10px 12px; resize: none; }
+.h5-shell .composer-footer { padding: 6px 8px 8px 12px; }
+.h5-shell .composer-footer small { font-size: 10px; color: #998b80; }
+.h5-shell .composer-footer .primary { font-size: 13px; min-height: 36px; }
+.h5-shell .primary:hover:enabled { background: #c84b21; }
+.h5-shell .welcome { padding: 18px 0 0; }
+.h5-shell .welcome h2 { font-size: 18px; }
+.h5-shell .welcome > p { color: #8e827a; }
+.h5-shell .assistant-emblem { background: #fff0e4; border-color: #f2dac7; color: #df642e; width: 48px; height: 48px; font-size: 26px; margin-bottom: 15px; }
+.h5-shell .suggestions { grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 8px; }
+.h5-shell .suggestions button { border-color: #ecdcd0; color: #8d6045; font-size: 12px; padding: 13px 6px; }
+.h5-shell .suggestions button:hover { background: #fff1e7; }
+.h5-shell .empty-chat { padding: 20px 4px; }
+.h5-shell .empty-chat h2 { font-size: 21px; }
+.h5-shell .empty-chat p { color: #8e827a; font-size: 12px; }
+.h5-shell .notice { flex-shrink: 0; font-size: 12px; padding: 9px 12px; }
+.h5-shell .business-card { background: #faf6f0; border-color: #eee3d7; }
+.h5-shell .business-card dt { color: #8e827a; }
+.h5-shell .pill { background: #fff0e2; color: #9d622f; }
+.h5-shell .case-link { background: #fff0e5; color: #a65e30; gap: 8px; flex-wrap: wrap; }
+.h5-shell .page-wrap { padding: 20px 16px max(20px, env(safe-area-inset-bottom)); }
+.h5-shell .page-heading { gap: 12px; margin-bottom: 18px; }
+.h5-shell .page-heading h1 { font-size: 23px; }
+.h5-shell .page-heading .eyebrow { display: none; }
+.h5-shell .page-heading p { font-size: 12px; }
+.h5-shell .metric { padding: 10px; gap: 8px; background: #fff0e4; color: #a66538; }
+.h5-shell .metric span { font-size: 10px; white-space: nowrap; }
+.h5-shell .workbench-grid { grid-template-columns: 1fr; gap: 16px; }
+.h5-shell .case-list { max-height: 230px; }
+.h5-shell .case-item:hover, .h5-shell .case-item.selected, .h5-shell .tabs button.selected { background: #fff4ec; color: #b1582e; border-color: #efdccc; }
+.h5-shell .case-detail { padding: 18px; }
+.h5-shell .detail-heading h2 { font-size: 18px; }
+.h5-shell .detail-tags { flex-wrap: wrap; }
+.h5-shell .case-facts { grid-template-columns: 1fr; gap: 16px; }
+.h5-shell .empty-detail { min-height: 180px; padding: 25px; }
+.h5-shell .form-actions { gap: 12px; }
+.h5-shell input, .h5-shell select, .h5-shell textarea { font-size: 16px; }
+.h5-shell .evidence summary { flex-wrap: wrap; }
+.h5-shell .h5-greeting > p + p { margin-top: 8px; }
+.h5-question-card { border-top: 1px solid #f0e5dc; margin-top: 14px; padding-top: 14px; }
+.h5-question-card > b { font-size: 13px; color: #574a40; }
+.h5-shell .h5-question-card .suggestions { display: block; margin: 6px 0 0; }
+.h5-shell .h5-question-card button { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid #f3ece6; border-radius: 0; padding: 12px 0; color: #b65128; font-size: 13px; }
+.h5-shell .h5-question-card button:last-child { border: 0; padding-bottom: 0; }
+.h5-question-card button span { color: #b7a18f; font-size: 18px; }
+.h5-shortcuts { display: flex; gap: 7px; padding: 9px 0; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
+.h5-shortcuts button, .h5-reply-options button { border: 1px solid #ecd6c7; background: #fff; color: #9f572f; border-radius: 16px; padding: 8px 12px; white-space: nowrap; font-size: 12px; min-height: 34px; }
+.h5-shortcuts button { flex: 1; padding: 8px; }
+.h5-reply-options { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.h5-shell .composer { padding-top: 0; border-top: 0; }
+.h5-shell .composer textarea { min-height: 44px; }
+.h5-shell .business-card { border-radius: 10px; padding: 14px; }
+.h5-shell .business-card > div:first-child { align-items: flex-start; }
+.h5-shell .business-card b { font-size: 14px; line-height: 1.6; }
+.h5-shell .business-card dl { font-size: 12px; }
+.h5-shell .business-card .secondary { width: 100%; color: #c04f26; border-color: #edcbb3; background: #fff; font-size: 12px; margin-top: 14px; }
+.h5-shell .business-card .secondary:hover { background: #fff0e4; }

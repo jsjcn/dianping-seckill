@@ -1,0 +1,27 @@
+services:
+  business:
+    environment:
+      SERVER_TOMCAT_ACCESSLOG_ENABLED: "true"
+      SERVER_TOMCAT_ACCESSLOG_DIRECTORY: /tmp/gate-audit
+      SERVER_TOMCAT_ACCESSLOG_BUFFERED: "false"
+      SERVER_TOMCAT_ACCESSLOG_PATTERN: "%m %U %s"
+  fixed:
+    image: hmdp-gate:local
+    environment:
+      GATE_REDIS_ADDR: redis:6379
+      # Empty database: the same bucket always refills at its maximum rate.
+      GATE_REDIS_DB: "1"
+  fixed40:
+    image: hmdp-gate:local
+    environment:
+      GATE_REDIS_ADDR: redis:6379
+      GATE_REDIS_DB: "2"
+      GATE_MAX_RPS: "40"
+  web:
+    depends_on:
+      gate:
+        condition: service_started
+      fixed:
+        condition: service_started
+      fixed40:
+        condition: service_started

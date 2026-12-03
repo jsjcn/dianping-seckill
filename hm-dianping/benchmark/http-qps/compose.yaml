@@ -1,0 +1,84 @@
+name: hmdp-http-qps-20261130
+
+services:
+  mysql:
+    image: mysql:8.0
+    cpus: 2
+    mem_limit: 1536m
+    environment:
+      MYSQL_ROOT_PASSWORD: isolated-http-qps-root
+      MYSQL_DATABASE: hmdp
+      MYSQL_USER: hmdp
+      MYSQL_PASSWORD: isolated-http-qps-app
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ../../src/main/resources/db:/seed:ro
+      - ../../../docker/init-mysql.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$${MYSQL_PASSWORD}" mysql -h 127.0.0.1 -u hmdp -D hmdp -Nse "SELECT 1 FROM tb_seckill_publish LIMIT 1; SELECT 1" | grep -qx 1']
+      interval: 3s
+      timeout: 4s
+      retries: 25
+
+  redis:
+    image: redis:7-alpine
+    cpus: 1
+    mem_limit: 256m
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+
+  business:
+    image: hmdp-business:local
+    cpus: 4
+    mem_limit: 1024m
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx384m -XX:ActiveProcessorCount=4"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hmdp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: hmdp
+      SPRING_DATASOURCE_PASSWORD: isolated-http-qps-app
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: "6379"
+      SUPPORT_BRIDGE_ENABLED: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", 'curl -fsS http://127.0.0.1:8081/shop-type/list | grep -q ''"success":true''']
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 12s
+
+  gate:
+    image: hmdp-gate:local
+    environment:
+      GATE_REDIS_ADDR: redis:6379
+
+  web:
+    image: hmdp-web:local
+    cpus: 1
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:18180:80"
+    depends_on:
+      gate:
+        condition: service_started
+      business:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/api/shop-type/list"]
+      interval: 3s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  mysql-data:
+  redis-data:

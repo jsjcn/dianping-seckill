@@ -1,0 +1,1163 @@
+[
+  {
+    "mode": "off",
+    "offered": 200,
+    "voucher": 10,
+    "rate": 40,
+    "seconds": 5,
+    "accepted": 200,
+    "gateway_429": 0,
+    "java_received": 200,
+    "sampled_peak_pending": 1,
+    "result_p99_ms": 35,
+    "within_1s": 200,
+    "http_p99_ms": 9.362,
+    "per_second": [
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      }
+    ],
+    "slow_window_seconds": [],
+    "audit": {
+      "initial_stock": 300,
+      "mysql_stock": 100,
+      "redis_stock": 100,
+      "orders_after_drain": 200,
+      "distinct_users_with_order": 200,
+      "synced_successes": 200,
+      "request_rows": 200,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "adaptive",
+    "offered": 200,
+    "voucher": 11,
+    "rate": 40,
+    "seconds": 5,
+    "accepted": 200,
+    "gateway_429": 0,
+    "java_received": 200,
+    "sampled_peak_pending": 1,
+    "result_p99_ms": 10,
+    "within_1s": 200,
+    "http_p99_ms": 7.769,
+    "per_second": [
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      },
+      {
+        "accepted": 40
+      }
+    ],
+    "slow_window_seconds": [],
+    "audit": {
+      "initial_stock": 300,
+      "mysql_stock": 100,
+      "redis_stock": 100,
+      "orders_after_drain": 200,
+      "distinct_users_with_order": 200,
+      "synced_successes": 200,
+      "request_rows": 200,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "off",
+    "offered": 1920,
+    "voucher": 12,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1920,
+    "gateway_429": 0,
+    "java_received": 1920,
+    "sampled_peak_pending": 620,
+    "result_p99_ms": 5057,
+    "within_1s": 960,
+    "http_p99_ms": 5.229,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.9,
+      9.9
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 100,
+      "redis_stock": 100,
+      "orders_after_drain": 1920,
+      "distinct_users_with_order": 1920,
+      "synced_successes": 1920,
+      "request_rows": 1920,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "fixed",
+    "offered": 1920,
+    "voucher": 13,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1920,
+    "gateway_429": 0,
+    "java_received": 1920,
+    "sampled_peak_pending": 613,
+    "result_p99_ms": 5014,
+    "within_1s": 971,
+    "http_p99_ms": 4.479,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 119
+      },
+      {
+        "accepted": 121
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.9,
+      9.9
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 100,
+      "redis_stock": 100,
+      "orders_after_drain": 1920,
+      "distinct_users_with_order": 1920,
+      "synced_successes": 1920,
+      "request_rows": 1920,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "adaptive",
+    "offered": 1920,
+    "voucher": 14,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1339,
+    "gateway_429": 581,
+    "java_received": 1339,
+    "sampled_peak_pending": 32,
+    "result_p99_ms": 940,
+    "within_1s": 1339,
+    "http_p99_ms": 26.022,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 115,
+        "http_429": 4
+      },
+      {
+        "accepted": 42,
+        "http_429": 79
+      },
+      {
+        "accepted": 37,
+        "http_429": 83
+      },
+      {
+        "accepted": 35,
+        "http_429": 85
+      },
+      {
+        "accepted": 35,
+        "http_429": 85
+      },
+      {
+        "accepted": 35,
+        "http_429": 85
+      },
+      {
+        "accepted": 35,
+        "http_429": 85
+      },
+      {
+        "accepted": 45,
+        "http_429": 75
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.87,
+      9.87
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 681,
+      "redis_stock": 681,
+      "orders_after_drain": 1339,
+      "distinct_users_with_order": 1339,
+      "synced_successes": 1339,
+      "request_rows": 1339,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "fixed",
+    "offered": 1920,
+    "voucher": 15,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1920,
+    "gateway_429": 0,
+    "java_received": 1920,
+    "sampled_peak_pending": 609,
+    "result_p99_ms": 4980,
+    "within_1s": 969,
+    "http_p99_ms": 4.33,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.89,
+      9.89
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 100,
+      "redis_stock": 100,
+      "orders_after_drain": 1920,
+      "distinct_users_with_order": 1920,
+      "synced_successes": 1920,
+      "request_rows": 1920,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "adaptive",
+    "offered": 1920,
+    "voucher": 16,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1346,
+    "gateway_429": 574,
+    "java_received": 1346,
+    "sampled_peak_pending": 32,
+    "result_p99_ms": 946,
+    "within_1s": 1346,
+    "http_p99_ms": 5.225,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 41,
+        "http_429": 79
+      },
+      {
+        "accepted": 35,
+        "http_429": 85
+      },
+      {
+        "accepted": 39,
+        "http_429": 81
+      },
+      {
+        "accepted": 36,
+        "http_429": 84
+      },
+      {
+        "accepted": 35,
+        "http_429": 85
+      },
+      {
+        "accepted": 38,
+        "http_429": 82
+      },
+      {
+        "accepted": 42,
+        "http_429": 78
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.9,
+      9.9
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 674,
+      "redis_stock": 674,
+      "orders_after_drain": 1346,
+      "distinct_users_with_order": 1346,
+      "synced_successes": 1346,
+      "request_rows": 1346,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "off",
+    "offered": 1920,
+    "voucher": 17,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1920,
+    "gateway_429": 0,
+    "java_received": 1920,
+    "sampled_peak_pending": 639,
+    "result_p99_ms": 5212,
+    "within_1s": 949,
+    "http_p99_ms": 5.45,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.85,
+      9.85
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 100,
+      "redis_stock": 100,
+      "orders_after_drain": 1920,
+      "distinct_users_with_order": 1920,
+      "synced_successes": 1920,
+      "request_rows": 1920,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "adaptive",
+    "offered": 1920,
+    "voucher": 18,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1348,
+    "gateway_429": 572,
+    "java_received": 1348,
+    "sampled_peak_pending": 32,
+    "result_p99_ms": 927,
+    "within_1s": 1348,
+    "http_p99_ms": 4.361,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 41,
+        "http_429": 79
+      },
+      {
+        "accepted": 39,
+        "http_429": 81
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 36,
+        "http_429": 84
+      },
+      {
+        "accepted": 36,
+        "http_429": 84
+      },
+      {
+        "accepted": 35,
+        "http_429": 85
+      },
+      {
+        "accepted": 41,
+        "http_429": 79
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.9,
+      9.9
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 672,
+      "redis_stock": 672,
+      "orders_after_drain": 1348,
+      "distinct_users_with_order": 1348,
+      "synced_successes": 1348,
+      "request_rows": 1348,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "off",
+    "offered": 1920,
+    "voucher": 19,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1920,
+    "gateway_429": 0,
+    "java_received": 1920,
+    "sampled_peak_pending": 599,
+    "result_p99_ms": 4911,
+    "within_1s": 994,
+    "http_p99_ms": 4.329,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.85,
+      9.85
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 100,
+      "redis_stock": 100,
+      "orders_after_drain": 1920,
+      "distinct_users_with_order": 1920,
+      "synced_successes": 1920,
+      "request_rows": 1920,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "fixed",
+    "offered": 1920,
+    "voucher": 20,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 1917,
+    "gateway_429": 3,
+    "java_received": 1917,
+    "sampled_peak_pending": 598,
+    "result_p99_ms": 4955,
+    "within_1s": 973,
+    "http_p99_ms": 41.887,
+    "per_second": [
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 109
+      },
+      {
+        "accepted": 128,
+        "http_429": 3
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      },
+      {
+        "accepted": 120
+      }
+    ],
+    "slow_window_seconds": [
+      2.89,
+      9.89
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 103,
+      "redis_stock": 103,
+      "orders_after_drain": 1917,
+      "distinct_users_with_order": 1917,
+      "synced_successes": 1917,
+      "request_rows": 1917,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "fixed40",
+    "offered": 1920,
+    "voucher": 21,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 647,
+    "gateway_429": 1273,
+    "java_received": 647,
+    "sampled_peak_pending": 66,
+    "result_p99_ms": 1534,
+    "within_1s": 569,
+    "http_p99_ms": 6.306,
+    "per_second": [
+      {
+        "accepted": 47,
+        "http_429": 73
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      }
+    ],
+    "slow_window_seconds": [
+      2.9,
+      9.9
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 1373,
+      "redis_stock": 1373,
+      "orders_after_drain": 647,
+      "distinct_users_with_order": 647,
+      "synced_successes": 647,
+      "request_rows": 647,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "fixed40",
+    "offered": 1920,
+    "voucher": 22,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 647,
+    "gateway_429": 1273,
+    "java_received": 647,
+    "sampled_peak_pending": 59,
+    "result_p99_ms": 1373,
+    "within_1s": 591,
+    "http_p99_ms": 4.732,
+    "per_second": [
+      {
+        "accepted": 47,
+        "http_429": 73
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      }
+    ],
+    "slow_window_seconds": [
+      2.9,
+      9.9
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 1373,
+      "redis_stock": 1373,
+      "orders_after_drain": 647,
+      "distinct_users_with_order": 647,
+      "synced_successes": 647,
+      "request_rows": 647,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  },
+  {
+    "mode": "fixed40",
+    "offered": 1920,
+    "voucher": 23,
+    "rate": 120,
+    "seconds": 16,
+    "accepted": 647,
+    "gateway_429": 1273,
+    "java_received": 647,
+    "sampled_peak_pending": 70,
+    "result_p99_ms": 1630,
+    "within_1s": 543,
+    "http_p99_ms": 4.48,
+    "per_second": [
+      {
+        "accepted": 47,
+        "http_429": 73
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      },
+      {
+        "accepted": 40,
+        "http_429": 80
+      }
+    ],
+    "slow_window_seconds": [
+      2.9,
+      9.9
+    ],
+    "audit": {
+      "initial_stock": 2020,
+      "mysql_stock": 1373,
+      "redis_stock": 1373,
+      "orders_after_drain": 647,
+      "distinct_users_with_order": 647,
+      "synced_successes": 647,
+      "request_rows": 647,
+      "redis_inflight_after_drain": 0,
+      "stream_pending_after_drain": 0,
+      "dead_stream_total": 0,
+      "stock_conserved": true,
+      "accepted_and_synced_match": true,
+      "fully_drained": true
+    }
+  }
+]

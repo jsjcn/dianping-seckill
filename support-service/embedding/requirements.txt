@@ -1,0 +1,6 @@
+# Install PyTorch for your CPU/CUDA environment first. Tested host: torch 2.8.0+cu128.
+transformers==4.57.3
+fastapi==0.121.3
+uvicorn==0.38.0
+httpx==0.28.1
+pytest==8.4.2

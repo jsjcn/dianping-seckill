@@ -1,0 +1,93 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/352/online+retail",
+  "citation": "Chen, D. (2015). Online Retail. UCI. DOI:10.24432/C5BW33",
+  "license": "CC BY 4.0",
+  "archive_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "raw_rows": 541909,
+  "eligible_positive_customer_events": 397884,
+  "eligible_customers": 4338,
+  "eligible_skus": 3665,
+  "top20": [
+    [
+      "85123A",
+      2035
+    ],
+    [
+      "22423",
+      1723
+    ],
+    [
+      "85099B",
+      1618
+    ],
+    [
+      "84879",
+      1408
+    ],
+    [
+      "47566",
+      1396
+    ],
+    [
+      "20725",
+      1317
+    ],
+    [
+      "22720",
+      1159
+    ],
+    [
+      "20727",
+      1105
+    ],
+    [
+      "POST",
+      1099
+    ],
+    [
+      "23203",
+      1098
+    ],
+    [
+      "22383",
+      1083
+    ],
+    [
+      "21212",
+      1068
+    ],
+    [
+      "22197",
+      1068
+    ],
+    [
+      "23209",
+      1029
+    ],
+    [
+      "23298",
+      1024
+    ],
+    [
+      "22086",
+      1019
+    ],
+    [
+      "22382",
+      1008
+    ],
+    [
+      "20728",
+      989
+    ],
+    [
+      "22469",
+      985
+    ],
+    [
+      "22457",
+      980
+    ]
+  ],
+  "limitations": "Historical retail transactions, not flash-sale arrival logs. Concurrency, inventory, and time compression are synthetic experimental controls. Missing customers and returns remain in the raw table but are excluded from purchase replay."
+}

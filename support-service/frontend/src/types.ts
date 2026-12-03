@@ -1,0 +1,9 @@
+export type Task = { taskId: string; intent: string; stage: string; slots: Record<string, { value: string; source: string }>; pendingOperationId: string | null };
+export type Conversation = { id: string; ownerId: string; mode: string; version: number; task: Task };
+export type Evidence = { documentId: string; title: string; version: number; sourceKind: string; sourceUri: string; fullContent: string; validFrom: string; validTo: string | null };
+export type Operation = { id: string; orderId: string; state: string; issuedVersion: number; expiresAt: string; confirmationToken: string; receipt: { state?: string; code?: string }; errorCode: string };
+export type BusinessItem = { orderId?: string; voucherId?: string; shopId?: string; shopName?: string; title?: string; voucherTitle?: string; priceCents?: number; faceValueCents?: number; status?: string; address?: string; openHours?: string };
+export type Reply = { kind?: string; text?: string; caseId?: string; reasonCode?: string; decision?: string; operation?: Operation; order?: BusinessItem; items?: BusinessItem[]; citations?: Evidence[]; missingSlots?: string[] };
+export type Message = { id: string; role: string; content: string; createdAt: string; response: Reply };
+export type Timeline = { conversation: Conversation; messages: Message[] };
+export type CaseItem = { id: string; conversationId: string; ownerId: string; shopId: string | null; orderId: string | null; reasonCode: string; status: string; assigneeId: string | null; userStatement: string; verifiedFacts: Record<string, unknown>; missingSlots: string[]; version: number; updatedAt: string };

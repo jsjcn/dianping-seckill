@@ -1,0 +1,170 @@
+name: hmdp-docker
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${HMDP_MYSQL_ROOT_PASSWORD:?Set HMDP_MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: hmdp
+      MYSQL_USER: hmdp
+      MYSQL_PASSWORD: ${HMDP_DB_PASSWORD:?Set HMDP_DB_PASSWORD in .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./hm-dianping/src/main/resources/db:/seed:ro
+      - ./docker/init-mysql.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$${MYSQL_PASSWORD}" mysql -h 127.0.0.1 -u hmdp -D hmdp -Nse "SELECT 1 FROM tb_shop_type LIMIT 1" | grep -qx 1']
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  business:
+    image: hmdp-business:local
+    build:
+      context: .
+      target: business
+      args:
+        MAVEN_MIRROR_URL: ${HMDP_MAVEN_MIRROR:-https://repo.maven.apache.org/maven2}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hmdp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: hmdp
+      SPRING_DATASOURCE_PASSWORD: ${HMDP_DB_PASSWORD:?Set HMDP_DB_PASSWORD in .env}
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: "6379"
+      SUPPORT_BRIDGE_ENABLED: "true"
+      BUSINESS_INTERNAL_TOKEN: ${HMDP_BUSINESS_TOKEN:?Set HMDP_BUSINESS_TOKEN in .env}
+      HMDP_UPLOAD_DIR: /var/lib/hmdp/imgs
+    volumes:
+      - uploads:/var/lib/hmdp
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", 'curl -fsS http://127.0.0.1:8081/shop-type/list | grep -q ''"success":true''']
+      interval: 8s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  embedding:
+    image: hmdp-embedding:local
+    build:
+      context: .
+      target: embedding
+      args:
+        PYTHON_IMAGE: ${HMDP_PYTHON_IMAGE:-python:3.11-slim-bookworm}
+        TORCH_INDEX_URL: ${HMDP_TORCH_INDEX_URL:-https://download.pytorch.org/whl/cpu}
+    environment:
+      HF_HUB_CACHE: /models
+      RAG_DEVICE: cpu
+      RAG_INTERNAL_TOKEN: ${RAG_INTERNAL_TOKEN:?Set RAG_INTERNAL_TOKEN in .env}
+      OMP_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+    volumes:
+      - type: bind
+        source: "${HMDP_HF_HUB_CACHE:-${USERPROFILE}/.cache/huggingface/hub}/models--BAAI--bge-small-zh-v1.5"
+        target: /models/models--BAAI--bge-small-zh-v1.5
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${HMDP_HF_HUB_CACHE:-${USERPROFILE}/.cache/huggingface/hub}/models--BAAI--bge-reranker-base"
+        target: /models/models--BAAI--bge-reranker-base
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", 'import os; from urllib.request import Request, urlopen; urlopen(Request("http://127.0.0.1:8092/health/ready", headers={"X-Internal-Token": os.environ["RAG_INTERNAL_TOKEN"]}), timeout=3).close()']
+      interval: 8s
+      timeout: 5s
+      retries: 15
+      start_period: 45s
+
+  support:
+    image: hmdp-support:local
+    build:
+      context: .
+      target: support
+      args:
+        MAVEN_MIRROR_URL: ${HMDP_MAVEN_MIRROR:-https://repo.maven.apache.org/maven2}
+    environment:
+      SUPPORT_ADDRESS: 0.0.0.0
+      SUPPORT_DEMO: "true"
+      SUPPORT_DB_URL: jdbc:mysql://mysql:3306/hmdp_support?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+      SUPPORT_DB_USERNAME: hmdp
+      SUPPORT_DB_PASSWORD: ${HMDP_DB_PASSWORD:?Set HMDP_DB_PASSWORD in .env}
+      SUPPORT_INDEX_PATH: /var/lib/hmdp-support/index
+      BUSINESS_URL: http://business:8081
+      BUSINESS_INTERNAL_TOKEN: ${HMDP_BUSINESS_TOKEN:?Set HMDP_BUSINESS_TOKEN in .env}
+      EMBEDDING_URL: http://embedding:8092
+      RAG_INTERNAL_TOKEN: ${RAG_INTERNAL_TOKEN:?Set RAG_INTERNAL_TOKEN in .env}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+    ports:
+      - "127.0.0.1:${HMDP_SUPPORT_PORT:-18091}:8091"
+    volumes:
+      - support-index:/var/lib/hmdp-support
+    depends_on:
+      mysql:
+        condition: service_healthy
+      business:
+        condition: service_healthy
+      embedding:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8091/api/health"]
+      interval: 8s
+      timeout: 5s
+      retries: 12
+      start_period: 25s
+
+  gate:
+    image: hmdp-gate:local
+    build: ./gateway
+    environment:
+      GATE_REDIS_ADDR: redis:6379
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  web:
+    image: hmdp-web:local
+    build:
+      context: .
+      target: web
+      additional_contexts:
+        h5_source: ${HMDP_H5_DIR:-./h5}
+    ports:
+      - "127.0.0.1:${HMDP_WEB_PORT:-18080}:80"
+    volumes:
+      - uploads:/srv/h5/uploads:ro
+    depends_on:
+      gate:
+        condition: service_started
+      business:
+        condition: service_healthy
+      support:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/api/shop-type/list"]
+      interval: 8s
+      timeout: 5s
+      retries: 8
+
+volumes:
+  mysql-data:
+  redis-data:
+  uploads:
+  support-index:

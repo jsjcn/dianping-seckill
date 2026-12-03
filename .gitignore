@@ -1,0 +1,11 @@
+.venv-rag/
+.local/
+**/__pycache__/
+**/.pytest_cache/
+**/target/
+**/node_modules/
+**/frontend/dist/
+.env
+.env.*
+!.env.example
+*.log

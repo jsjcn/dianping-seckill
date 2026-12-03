@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+*.jpg binary
+*.png binary
+*.woff binary
+*.ttf binary
+*.ico binary

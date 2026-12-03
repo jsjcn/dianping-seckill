@@ -1,0 +1,28 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: hmdp
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+  redis:
+    lettuce:
+      pool:
+        max-active: 10
+        max-idle: 10
+        min-idle: 1
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity
+aliyun:
+  dypns:
+    access-key-id: ${ALIYUN_DYPNS_ACCESS_KEY_ID:demo-not-configured}
+    access-key-secret: ${ALIYUN_DYPNS_ACCESS_KEY_SECRET:demo-not-configured}
+    region-id: cn-beijing
+    sign-name: 速通互联验证码
+    template-code: "100001"
+    country-code: "86"
+    valid-time: 300
+    min: "5"
